@@ -142,4 +142,16 @@ Viena lapa `static/index.html`, ko atver adresē `http://127.0.0.1:5000/`.
 
 ## Precizējumi
 
-(Aizpilda students U1 solī pēc sarunas ar MI aģentu.)
+
+
+1. Nepieejamie ēdieni: vai GET /api/edieni ēdienkartē rāda tikai ēdienus ar pieejams = 1, vai visus? Ja visus, vai nepieejamos lapā rādīt kā „nav pieejams”? Rādīt tikai pieejams = 1
+2. Statusa maiņas secība: vai barista drīkst mainīt statusu jebkurā virzienā, piemēram, no izsniegts atpakaļ uz jauns? Vai arī atļauta tikai secība jauns → gatavo → gatavs → izsniegts? Atļauta tikai secība jauns → gatavo → gatavs → izsniegts.
+3. Viens ēdiens divas reizes: ja pasūtījumā viens un tas pats ediena_id ir divās rindās, vai tā ir kļūda (400), vai daudzumus saskaitīt vienā rindā? Nav kļūda, daudzumus saskaitīt vienā rindā.
+4. Klienta vārds ar atstarpēm: ja vārds ir "  Marta  ", vai saglabāt to bez atstarpēm sākumā un beigās ("Marta")? Vai 40 zīmju robežu skaitīt pirms vai pēc atstarpju noņemšanas? Ar atstarpēm 40 zīmes.
+5. Ko rāda statusa pārbaude: vai statusu rādīt tieši tā, kā tas ir datu bāzē (gatavo), vai saprotamākā tekstā (piemēram, „Tiek gatavots”)? Vai pie rindām rādīt arī cenas un kopsummu? Saprotamākā tekstā un rādīt cenas un kopsummu.
+
+A) Atbilde 4. Sapratu, ka 40 zīmes skaita kopā ar atstarpēm. Bet otra jautājuma daļa palika bez atbildes: vai vārdu "  Marta  " saglabāt kā "Marta", tas ir, noņemt atstarpes sākumā un beigās? Mans ieteikums ir noņemt, lai pasūtījumos nebūtu neredzamu atstarpju.
+Jā, noņem atstarpes saglabājot.
+B) Testos ir divi gadījumi, kurus tavas atbildes vēl nepiemin:
+- Saskaitītais daudzums pārsniedz 10. Ja viens ēdiens ir pasūtīts 6 + 5 = 11, tests A10 gaida kļūdu 400. Tas ir loģisks turpinājums tavai 3. atbildei: limits 1–10 attiecas uz jau saskaitīto daudzumu.
+- Kļūdas gadījumā nesaglabā neko. Ja kaut viens ēdiens pasūtījumā ir nederīgs, datu bāzē nedrīkst palikt ne pasūtījums, ne kāda tā daļa (tests A9).
