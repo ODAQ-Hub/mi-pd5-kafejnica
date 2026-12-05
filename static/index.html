@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <!-- Lai lapa telefonā rādītos ekrāna platumā, nevis samazināta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kafejnīca „Pupiņa”</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- defer: skripts sāk darbu, kad visa lapa ir ielādēta -->
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Kafejnīca „Pupiņa”</h1>
+  </header>
+
+  <main>
+    <!-- Ēdienkarte: saturu ielādē app.js no GET /api/edieni -->
+    <section id="edienkarte" class="sadala">
+      <h2>Ēdienkarte</h2>
+      <p id="edienkarte-zinojums">Ielādē ēdienkarti…</p>
+      <div id="edienkarte-saraksts"></div>
+    </section>
+
+    <!-- Pasūtījuma forma: vārds, kopsumma un poga -->
+    <section class="sadala">
+      <h2>Pasūtījums</h2>
+      <form id="pasutijuma-forma">
+        <label for="klients">Tavs vārds</label>
+        <input type="text" id="klients" name="klients" maxlength="40" autocomplete="given-name">
+        <p id="kopsumma" class="kopsumma">Kopā: 0,00 €</p>
+        <button type="submit" id="pasutit-poga">Pasūtīt</button>
+        <!-- Šeit parādās apstiprinājums vai kļūda -->
+        <p id="pasutijuma-zinojums" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Pasūtījuma statusa pārbaude pēc numura -->
+    <section id="statuss" class="sadala">
+      <h2>Pasūtījuma statuss</h2>
+      <form id="statusa-forma">
+        <label for="pasutijuma-nr">Pasūtījuma numurs</label>
+        <div class="rinda">
+          <input type="number" id="pasutijuma-nr" min="1" step="1" inputmode="numeric">
+          <button type="submit">Pārbaudīt</button>
+        </div>
+      </form>
+      <div id="statusa-rezultats" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>
