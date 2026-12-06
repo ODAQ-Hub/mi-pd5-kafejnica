@@ -11,7 +11,7 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   color: #2b2118;
-  background: #f7f1ea;
+  background: #faf6f1;
   /* Garus vārdus pārnes jaunā rindā, nevis ļauj tiem iziet ārpus ekrāna. */
   overflow-wrap: anywhere;
 }
@@ -106,7 +106,10 @@ button {
   background: #6f4e37;
   color: #fff;
   border: none;
+  border-radius: 0.6rem;
   cursor: pointer;
+  /* Krāsa mainās vienmērīgi, nevis lēcienā. */
+  transition: background-color 0.15s;
 }
 
 button:hover {
@@ -160,4 +163,16 @@ button:disabled {
   gap: 0 0.5rem;
   padding: 0.3rem 0;
   border-bottom: 1px solid #eee;
+}
+
+/* Šaurs ekrāns (telefons, līdz 600 px): daudzuma lauks zem ēdiena nosaukuma. */
+@media (max-width: 600px) {
+  .ediens {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ediens label {
+    width: 100%;
+  }
 }
