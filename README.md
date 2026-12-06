@@ -126,3 +126,34 @@ pasūtīšanas brīdī.
 
 Lapas faili: `GET /` atgriež `static/index.html`, `GET /style.css` un `GET /app.js`
 atgriež attiecīgos failus.
+
+
+### IZMAKSAS ##
+Pēc sesijas žurnāla projekts līdz šim izmantoja ap 6,8 miljoniem tokenu. Pēc Opus 5.5 cenām tas ir ap $7,40 (aptuveni 6,8 €).
+
+Tokeni un izmaksas
+
+Saskaitīju visas 75 Claude atbildes šajā sesijā. Visas ir no modeļa claude-opus-5-5.
+
+┌────────────────┬──────────────────────────────┬────────┬─────────┬──────────┐
+│  Tokenu veids  │        Ko tas nozīmē         │ Tokeni │  Cena   │ Izmaksas │
+│                │                              │        │ par 1 M │          │
+├────────────────┼──────────────────────────────┼────────┼─────────┼──────────┤
+│ Ievade         │ Jauns teksts, ko es izlasīju │ 184    │ $4,00   │ $0,00    │
+├────────────────┼──────────────────────────────┼────────┼─────────┼──────────┤
+│                │ Teksts, kas pirmo reizi      │        │         │          │
+│ Kešatmiņas     │ saglabāts uz 5 min, lai to   │ 976    │ $5,00   │ $4,88    │
+│ ierakstīšana   │ nebūtu jāmaksā pilnā cenā    │ 851    │         │          │
+│                │ vēlreiz                      │        │         │          │
+├────────────────┼──────────────────────────────┼────────┼─────────┼──────────┤
+│ Kešatmiņas     │ Jau saglabātās sarunas       │ 5 782  │ $0,20   │ $1,16    │
+│ nolasīšana     │ atkārtota lasīšana           │ 209    │         │          │
+├────────────────┼──────────────────────────────┼────────┼─────────┼──────────┤
+│ Izvade         │ Tas, ko es uzrakstīju:       │ 67 588 │ $20,00  │ $1,35    │
+│                │ atbildes, kods, komandas     │        │         │          │
+├────────────────┼──────────────────────────────┼────────┼─────────┼──────────┤
+│ Kopā           │                              │ 6 826  │         │ ≈ $7,39  │
+│                │                              │ 832    │         │          │
+└────────────────┴──────────────────────────────┴────────┴─────────┴──────────┘
+
+Kāpēc tik daudz tokenu: ar katru jaunu ziņu es izlasu visu iepriekšējo sarunu no jauna, ieskaitot failus un testu rezultātus. Lielākā daļa no tā ir kešatmiņas nolasīšana, kas ir 20 reizes lētāka par parastu ievadi. Bez kešatmiņas tas pats darbs maksātu vairāk nekā $25.
