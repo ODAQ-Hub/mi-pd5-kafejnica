@@ -16,16 +16,29 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* Galvene: kafejnīcas attēls visā platumā. Ja attēls neielādējas, paliek brūns fons. */
 header {
-  background: #6f4e37;
+  background: #6f4e37 url("/galvene.jpg") center / cover no-repeat;
   color: #fff;
+  /* Augstums pielāgojas ekrāna platumam: telefonā zemāks, datorā augstāks. */
+  min-height: clamp(9rem, 22vw, 16rem);
   padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
+/* Virsraksts uz ķieģeļu sienas: puscaurspīdīgs tumšs fons, lai teksts labi lasās. */
 h1 {
   margin: 0;
-  font-size: 1.6rem;
+  font-family: "Bookman Old Style", "Bookman", "URW Bookman", Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  font-weight: bold;
+  padding: 0.4rem 1rem;
+  background: rgba(43, 33, 24, 0.6);
+  border-radius: 0.6rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 /* Saturs centrā, ne platāks par 40rem; šaurā ekrānā aizņem visu platumu. */

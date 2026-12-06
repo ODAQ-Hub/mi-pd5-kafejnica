@@ -159,6 +159,12 @@ def skripts():
     return send_from_directory(STATIKA, "app.js")
 
 
+@app.get("/galvene.jpg")
+def galvenes_attels():
+    """Attēls lapas galvenē (izmanto style.css)."""
+    return send_from_directory(STATIKA, "galvene.jpg")
+
+
 # ---------- REST API ----------
 
 @app.get("/api/edieni")
